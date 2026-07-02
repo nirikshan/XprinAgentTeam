@@ -5,6 +5,7 @@ import { mockDriver } from './drivers/mock.js';
 import { anthropicDriver } from './drivers/anthropic.js';
 import { openaiDriver } from './drivers/openai.js';
 import { geminiDriver } from './drivers/gemini.js';
+import { deepseekDriver } from './drivers/deepseek.js';
 import * as credits from '../engines/creditEngine.js';
 import { recordEvent } from '../services/monitorService.js';
 
@@ -13,6 +14,7 @@ const drivers = {
   anthropic: anthropicDriver,
   openai: openaiDriver,
   gemini: geminiDriver,
+  deepseek: deepseekDriver,
 };
 
 /**

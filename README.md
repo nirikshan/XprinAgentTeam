@@ -9,7 +9,7 @@ Three projects in one monorepo:
 
 | Project | Path | What it is |
 |---|---|---|
-| **API** | `apps/api` | Node.js + Express. Auth, billing, credit accounting, LLM routing (Claude/OpenAI/Gemini/mock), agent runtime, durable queue & scheduler, goals/targets, resources, connectors, approvals, Monitor Operations (WebSocket), Owner Chat, Starter Agent |
+| **API** | `apps/api` | Node.js + Express. Auth, billing, credit accounting, LLM routing (Claude/OpenAI/Gemini/DeepSeek/mock), agent runtime, durable queue & scheduler, goals/targets, resources, connectors, approvals, Monitor Operations (WebSocket), Owner Chat, Starter Agent |
 | **Admin** | `apps/admin` | React dashboard for the platform super-admin: providers & keys, businesses, plans, platform health |
 | **Business** | `apps/business` | React dashboard per tenant: onboarding, Monitor Operations, agents, goals, targets, tasks, chat, resources, connections, approvals, credits |
 
@@ -48,7 +48,8 @@ npm run smoke
 
 Copy `.env.example` → `.env`, then:
 
-- Add `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` — providers
+- Add `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` /
+  `DEEPSEEK_API_KEY` — providers
   auto-register enabled on next boot (or add/rotate keys in the Admin UI;
   keys are AES-256-GCM encrypted at rest).
 - Set `DB_CLIENT=mariadb` + connection vars for MariaDB.

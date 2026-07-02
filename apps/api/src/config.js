@@ -31,6 +31,7 @@ export const config = {
     anthropic: env('ANTHROPIC_API_KEY', ''),
     openai: env('OPENAI_API_KEY', ''),
     gemini: env('GEMINI_API_KEY', ''),
+    deepseek: env('DEEPSEEK_API_KEY', ''),
   },
   // 1 credit == $0.001 of provider cost by default (admin-configurable per plan)
   usdPerCredit: 0.001,

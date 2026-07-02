@@ -40,6 +40,7 @@ export async function ensureBaseline() {
     { slug: 'anthropic', name: 'Anthropic Claude', default_model: 'claude-sonnet-5', usd_per_1k_input: 0.003, usd_per_1k_output: 0.015, priority: 10, key: config.providerKeys.anthropic, supports_vision: true },
     { slug: 'openai', name: 'OpenAI', default_model: 'gpt-4o-mini', usd_per_1k_input: 0.00015, usd_per_1k_output: 0.0006, priority: 20, key: config.providerKeys.openai, supports_vision: true },
     { slug: 'gemini', name: 'Google Gemini', default_model: 'gemini-2.0-flash', usd_per_1k_input: 0.0001, usd_per_1k_output: 0.0004, priority: 30, key: config.providerKeys.gemini, supports_vision: true },
+    { slug: 'deepseek', name: 'DeepSeek', default_model: 'deepseek-chat', usd_per_1k_input: 0.00027, usd_per_1k_output: 0.0011, priority: 40, key: config.providerKeys.deepseek },
   ];
   for (const p of providers) {
     const existing = await db('providers').where({ slug: p.slug }).first();

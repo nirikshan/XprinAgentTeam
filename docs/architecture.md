@@ -30,8 +30,8 @@
                ▼             ▼                ▼
           MariaDB      LLM providers     External services
         (single DB,   (Claude/OpenAI/   (GitHub, Slack, …
-        tenant-scoped  Gemini/mock)      via driver registry)
-        schema)
+        tenant-scoped  Gemini/DeepSeek/  via driver registry)
+        schema)        mock)
 ```
 
 **Decision — modular monolith over microservices on day one.**
