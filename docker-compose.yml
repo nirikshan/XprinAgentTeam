@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  mariadb:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: xprin
+      MARIADB_USER: xprin
+      MARIADB_PASSWORD: ${DB_PASSWORD:-xprin}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      PORT: 4000
+      DB_CLIENT: mariadb
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      DB_USER: xprin
+      DB_PASSWORD: ${DB_PASSWORD:-xprin}
+      DB_NAME: xprin
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      MASTER_KEY: ${MASTER_KEY:?set MASTER_KEY (openssl rand -hex 32)}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@xprin.io}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+    ports:
+      - "4000:4000"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+volumes:
+  mariadb_data:

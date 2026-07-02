@@ -6,5 +6,7 @@ build/
 .env.local
 *.sqlite
 *.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
 data/
 .DS_Store
