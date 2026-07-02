@@ -1,0 +1,21 @@
+{
+  "name": "xprinagentteam",
+  "version": "0.1.0",
+  "private": true,
+  "description": "XprinAgentTeam — an AI Company Operating System: a virtual company staffed by autonomous AI agents.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "api": "npm run dev --workspace apps/api",
+    "admin": "npm run dev --workspace apps/admin",
+    "business": "npm run dev --workspace apps/business",
+    "seed": "npm run seed --workspace apps/api",
+    "smoke": "npm run smoke --workspace apps/api",
+    "build": "npm run build --workspace apps/admin && npm run build --workspace apps/business"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
