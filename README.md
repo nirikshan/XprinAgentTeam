@@ -13,17 +13,23 @@ Three projects in one monorepo:
 | **Admin** | `apps/admin` | React dashboard for the platform super-admin: providers & keys, businesses, plans, platform health |
 | **Business** | `apps/business` | React dashboard per tenant: onboarding, Monitor Operations, agents, goals, targets, tasks, chat, resources, connections, approvals, credits |
 
-## Quick start (zero infrastructure)
+## Quick start — local development (MariaDB)
 
-Runs end-to-end with **SQLite + the mock LLM provider** — no database
-server, no API keys, no spend.
+Development runs directly on your machine against a locally hosted
+MariaDB; containers are a deployment-time option only. The mock LLM
+provider means no API keys and no spend until you add real keys.
 
 ```bash
-npm install                # all three workspaces
-npm run api                # API on :4000  (creates DB, seeds admin + plans + providers)
+mariadb < scripts/mariadb-init.sql   # one-time: creates the xprin db + user
+cp .env.example .env                 # defaults already point at local MariaDB
+npm install                          # all three workspaces
+npm run api                # API on :4000  (creates tables, seeds admin + plans + providers)
 npm run business           # Business dashboard on :5174
 npm run admin              # Admin dashboard on :5173
 ```
+
+No MariaDB handy? Set `DB_CLIENT=sqlite` in `.env` and the API runs on a
+local file database with zero infrastructure — same code, same features.
 
 Then:
 
@@ -41,21 +47,23 @@ whole vertical slice — onboarding → decomposition → agent run → credit
 settle → monitor → chat → ceilings → kill switch → tenant isolation):
 
 ```bash
-npm run smoke
+npm run smoke                                  # throwaway SQLite (default)
+DB_CLIENT=mariadb DB_NAME=xprin_smoke npm run smoke   # against an EMPTY MariaDB db
 ```
 
-## Real LLMs & production database
+## Real LLM providers
 
-Copy `.env.example` → `.env`, then:
+Add `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` /
+`DEEPSEEK_API_KEY` to `.env` — providers auto-register enabled on next
+boot (or add/rotate keys anytime in the Admin UI; keys are AES-256-GCM
+encrypted at rest). Always set real `JWT_SECRET` and `MASTER_KEY`
+(`openssl rand -hex 32`) outside local development.
 
-- Add `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` /
-  `DEEPSEEK_API_KEY` — providers
-  auto-register enabled on next boot (or add/rotate keys in the Admin UI;
-  keys are AES-256-GCM encrypted at rest).
-- Set `DB_CLIENT=mariadb` + connection vars for MariaDB.
-- Always set real `JWT_SECRET` and `MASTER_KEY` (`openssl rand -hex 32`).
+## Deployment (optional containers)
 
-Docker (MariaDB + API):
+When you deploy, `docker compose up --build` runs MariaDB + the API as
+containers — but any process manager (systemd, pm2) pointing at a managed
+MariaDB works just as well; the API is a single Node process.
 
 ```bash
 JWT_SECRET=… MASTER_KEY=… ADMIN_PASSWORD=… docker compose up --build

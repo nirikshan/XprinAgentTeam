@@ -12,10 +12,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dbFile = path.join(__dirname, 'smoke.sqlite');
-fs.rmSync(dbFile, { force: true });
-process.env.DB_CLIENT = 'sqlite';
-process.env.DB_FILE = dbFile;
+// Defaults to a throwaway SQLite DB; set DB_CLIENT=mariadb (+ DB_* vars,
+// pointing at an EMPTY database) to exercise the production dialect.
+process.env.DB_CLIENT = process.env.DB_CLIENT || 'sqlite';
+if (process.env.DB_CLIENT === 'sqlite') {
+  const dbFile = path.join(__dirname, 'smoke.sqlite');
+  fs.rmSync(dbFile, { force: true });
+  process.env.DB_FILE = dbFile;
+}
 process.env.PORT = '4999';
 
 const { config } = await import('../src/config.js');

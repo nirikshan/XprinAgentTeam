@@ -17,7 +17,7 @@ export async function audit({ businessId, userId, agentId, action, entity, entit
     business_id: businessId || null,
     user_id: userId || null,
     agent_id: agentId || null,
-    action,
+    action: String(action).slice(0, 500),
     entity: entity || null,
     entity_id: entityId || null,
     meta: meta ? JSON.stringify(strip(meta)) : null,

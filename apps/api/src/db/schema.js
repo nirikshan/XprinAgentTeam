@@ -349,7 +349,7 @@ export async function migrate(db) {
       t.string('business_id', 36).index();
       t.string('user_id', 36).index();
       t.string('agent_id', 36).index();
-      t.string('action', 100).notNullable();
+      t.string('action', 500).notNullable();
       t.string('entity', 100);
       t.string('entity_id', 36);
       t.text('meta'); // JSON, secrets stripped
